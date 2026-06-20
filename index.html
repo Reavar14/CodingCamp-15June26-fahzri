@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Decorative background shapes -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-shape bg-shape--1"></div>
+    <div class="bg-shape bg-shape--2"></div>
+    <div class="bg-shape bg-shape--3"></div>
+    <div class="bg-shape bg-shape--4"></div>
+    <div class="bg-shape bg-shape--5"></div>
+    <div class="bg-dots"></div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" class="theme-btn" title="Toggle Dark/Light Mode">🌙</button>
+
+  <div class="container">
+
+    <!-- GREETING -->
+    <section class="card greeting-card">
+      <h1 id="greeting-text">Good Morning!</h1>
+      <p id="datetime-text"></p>
+    </section>
+
+    <!-- FOCUS TIMER -->
+    <section class="card timer-card">
+      <h2>Focus Timer</h2>
+
+      <div class="timer-ring-wrapper">
+        <!-- SVG gradient definition -->
+        <svg width="0" height="0" style="position:absolute">
+          <defs>
+            <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <svg class="timer-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="timer-ring-track"    cx="80" cy="80" r="70"/>
+          <circle class="timer-ring-progress" cx="80" cy="80" r="70"
+                  id="timer-ring-progress"
+                  stroke-dasharray="439.82"
+                  stroke-dashoffset="0"/>
+        </svg>
+
+        <div class="timer-display" id="timer-display">25:00</div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn-primary">▶ Start</button>
+        <button id="timer-stop" class="btn btn-secondary">⏸ Pause</button>
+        <button id="timer-reset" class="btn btn-danger">↺ Reset</button>
+      </div>
+      <p class="timer-status" id="timer-status">Ready to focus</p>
+    </section>
+
+    <!-- TO-DO LIST -->
+    <section class="card todo-card">
+      <h2>To-Do List</h2>
+
+      <div class="todo-input-row">
+        <input type="text" id="todo-input" placeholder="Add a new task..." maxlength="100" />
+        <button id="todo-add" class="btn btn-primary">Add</button>
+      </div>
+
+      <div class="todo-toolbar">
+        <label for="todo-sort">Sort:</label>
+        <select id="todo-sort">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+          <option value="active">Active First</option>
+          <option value="done">Done First</option>
+        </select>
+      </div>
+
+      <p id="todo-error" class="error-msg"></p>
+
+      <ul id="todo-list"></ul>
+
+      <div class="todo-footer">
+        <span id="todo-count">0 tasks</span>
+        <button id="todo-clear-done" class="btn btn-sm btn-danger">Clear Done</button>
+      </div>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="card links-card">
+      <h2>Quick Links</h2>
+
+      <div class="links-input-row">
+        <input type="text" id="link-name" placeholder="Label (e.g. YouTube)" maxlength="30" />
+        <input type="url" id="link-url" placeholder="https://..." />
+        <button id="link-add" class="btn btn-primary">Add</button>
+      </div>
+
+      <p id="link-error" class="error-msg"></p>
+
+      <div id="links-grid"></div>
+    </section>
+
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Edit Task</h3>
+      <input type="text" id="edit-input" maxlength="100" />
+      <div class="modal-actions">
+        <button id="edit-save" class="btn btn-primary">Save</button>
+        <button id="edit-cancel" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
